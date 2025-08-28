@@ -1,0 +1,135 @@
+#include <iostream>
+#include <iomanip>
+#include <string>
+using namespace std;
+
+const int MAX_ORDERS = 50;
+
+// Parallel arrays to store order data
+string orderIds[MAX_ORDERS];
+string customerNames[MAX_ORDERS];
+int numMagwinyasOrdered[MAX_ORDERS];
+float totalCost[MAX_ORDERS];
+int numOrders = 0;
+
+// Function to add a new order
+void addOrder() {
+    if (numOrders < MAX_ORDERS) {
+        cout << "\nEnter Order ID: ";
+        cin >> orderIds[numOrders];
+
+        cout << "Enter Customer Name: ";
+        cin >> customerNames[numOrders];
+
+        cout << "Enter Number of Magwinya Ordered: ";
+        cin >> numMagwinyasOrdered[numOrders];
+
+        cout << "Enter Total Cost: ";
+        cin >> totalCost[numOrders];
+
+        numOrders++;
+        cout << "\n Order added successfully!\n";
+    } else {
+        cout << "\n Maximum number of orders reached.\n";
+    }
+}
+
+// Function to display all orders
+void displayOrders() {
+    if (numOrders == 0) {
+        cout << "\n No orders to display.\n";
+        return;
+    }
+
+    cout << "\n================= All Orders =================\n";
+    cout << left << setw(10) << "OrderID"
+         << setw(15) << "Customer"
+         << setw(15) << "Magwinyas"
+         << setw(10) << "Cost" << endl;
+
+    cout << "---------------------------------------------\n";
+
+    for (int i = 0; i < numOrders; i++) {
+        cout << left << setw(10) << orderIds[i]
+             << setw(15) << customerNames[i]
+             << setw(15) << numMagwinyasOrdered[i]
+             << "R" << fixed << setprecision(2) << totalCost[i] << endl;
+    }
+
+    cout << "=============================================\n";
+}
+
+// Function to find an order by ID
+void findOrder() {
+    if (numOrders == 0) {
+        cout << "\n No orders available.\n";
+        return;
+    }
+
+    string searchId;
+    cout << "\nEnter Order ID to search: ";
+    cin >> searchId;
+
+    for (int i = 0; i < numOrders; i++) {
+        if (orderIds[i] == searchId) {
+            cout << "\n Order Found!\n";
+            cout << "Order ID: " << orderIds[i] << endl;
+            cout << "Customer: " << customerNames[i] << endl;
+            cout << "Magwinyas: " << numMagwinyasOrdered[i] << endl;
+            cout << "Total Cost: R" << fixed << setprecision(2) << totalCost[i] << endl;
+            return;
+        }
+    }
+
+    cout << "\n Order not found.\n";
+}
+
+// Function to calculate total revenue
+void calculateRevenue() {
+    if (numOrders == 0) {
+        cout << "\n⚠ No orders available.\n";
+        return;
+    }
+
+    float totalRevenue = 0;
+    for (int i = 0; i < numOrders; i++) {
+        totalRevenue += totalCost[i];
+    }
+
+    cout << "\n Total Revenue: R" << fixed << setprecision(2) << totalRevenue << endl;
+}
+
+// Main function
+int main() {
+    // Add sample orders
+    orderIds[0] = "101"; customerNames[0] = "Thabo";   numMagwinyasOrdered[0] = 3; totalCost[0] = 15.75;
+    orderIds[1] = "102"; customerNames[1] = "Lerato";  numMagwinyasOrdered[1] = 5; totalCost[1] = 30.50;
+    orderIds[2] = "103"; customerNames[2] = "Nomvula"; numMagwinyasOrdered[2] = 2; totalCost[2] = 10.00;
+    orderIds[3] = "104"; customerNames[3] = "Sipho";   numMagwinyasOrdered[3] = 4; totalCost[3] = 22.00;
+    numOrders = 4;
+
+    int choice;
+
+    do {
+        cout << "\n====== Magwinya Order Management System ======\n";
+        cout << "1. Add a new order\n";
+        cout << "2. Display all orders\n";
+        cout << "3. Find an order by Order ID\n";
+        cout << "4. Calculate total revenue\n";
+        cout << "5. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: addOrder(); break;
+            case 2: displayOrders(); break;
+            case 3: findOrder(); break;
+            case 4: calculateRevenue(); break;
+            case 5: cout << "\n Exiting program. Goodbye!\n"; break;
+            default: cout << "\n Invalid choice. Try again.\n";
+        }
+
+    } while (choice != 5);
+
+    return 0;
+}
