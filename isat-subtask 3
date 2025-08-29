@@ -87,7 +87,7 @@ void findOrder() {
 // Function to calculate total revenue
 void calculateRevenue() {
     if (numOrders == 0) {
-        cout << "\n⚠ No orders available.\n";
+        cout << "\n No orders available.\n";
         return;
     }
 
